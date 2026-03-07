@@ -71,7 +71,7 @@ exports.deleteRecipe=async(req,res)=>{
     const {id}=req.params
     try{
         await Recipes.findByIdAndDelete({_id:id})
-        res.status(200).json("Deleted Successfully")
+        res.status(200).json({message:"Deleted Successfully"})
 
     }catch(err){
         res.status(500).json(err)
